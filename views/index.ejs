@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Book Notes</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+
+  <header>
+    <h1> My Book Notes</h1>
+    <a href="/add" class="btn btn-primary">+ Add Book</a>
+  </header>
+
+  <!-- Sort Controls -->
+  <div class="sort-bar">
+    <span>Sort by:</span>
+    <a href="/?sort=date_read" class="<%= currentSort === 'date_read' ? 'active' : '' %>">Recent</a>
+    <a href="/?sort=rating"    class="<%= currentSort === 'rating'    ? 'active' : '' %>">Rating</a>
+    <a href="/?sort=title"     class="<%= currentSort === 'title'     ? 'active' : '' %>">Title</a>
+  </div>
+
+  <!-- Book Grid -->
+  <main class="book-grid">
+
+    <% if (books.length === 0) { %>
+      <p class="empty">No books yet. Start by adding one!</p>
+    <% } %>
+
+    <% books.forEach(book => { %>
+      <div class="book-card">
+
+        <!-- Cover from Open Library API -->
+        <img src="<%= book.coverUrl %>" alt="<%= book.title %> cover" />
+
+        <div class="book-info">
+          <h2><%= book.title %></h2>
+          <p class="author">by <%= book.author %></p>
+
+          <!-- Star Rating Display -->
+          <p class="rating">
+            <% for (let i = 1; i <= 5; i++) { %>
+              <span class="<%= i <= book.rating ? 'star filled' : 'star' %>">★</span>
+            <% } %>
+          </p>
+
+          <p class="notes"><%= book.notes %></p>
+          <p class="date">Read: <%= new Date(book.date_read).toDateString() %></p>
+
+          <!-- Edit and Delete Actions -->
+          <div class="actions">
+            <a href="/edit/<%= book.id %>" class="btn btn-secondary">Edit</a>
+
+            <!-- Delete uses a POST form since HTML forms don't support DELETE -->
+            <form action="/delete/<%= book.id %>" method="POST"
+                  onsubmit="return confirm('Delete this book?')">
+              <button type="submit" class="btn btn-danger">Delete</button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    <% }) %>
+
+  </main>
+
+</body>
+</html>
