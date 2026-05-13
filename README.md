@@ -78,24 +78,7 @@ Visit: http://localhost:3000
 
 ---
 
-## Project Structure
 
-book-note/
-├── public/
-│   ├── styles.css
-│   └── main.js
-├── views/
-│   ├── index.ejs
-│   ├── add.ejs
-│   └── edit.ejs
-├── index.js
-├── db.js
-├── .env
-└── README.md
 
----
 
-## Notes
 
-- Never commit your `.env` file — it contains your database credentials
-- `.env` is listed in `.gitignore` for safety
